@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "paths": {
+    "project_root": "..",
+    "seed_dataset": "../data/jarvis/input.txt",
+    "publish_target": "../data/jarvis/sources/synthetic_generated.jsonl",
+    "seed_dir": "seed",
+    "state_dir": "state",
+    "output_dir": "output",
+    "logs_dir": "logs"
+  },
+  "ollama": {
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3:8b",
+    "fallback_models": ["qwen2.5:7b", "gemma3:4b"],
+    "connect_timeout_seconds": 10,
+    "request_timeout_seconds": 900,
+    "max_retries": 4,
+    "retry_backoff_seconds": 3,
+    "options": {
+      "temperature": 0.9,
+      "top_p": 0.92,
+      "top_k": 40,
+      "repeat_penalty": 1.08,
+      "num_predict": 2400,
+      "num_ctx": 8192
+    }
+  },
+  "license": {
+    "accepted_for_training": true,
+    "note": "Set true ONLY after you have checked the chosen Ollama model license permits synthetic training-data use. publish.py refuses to publish while false."
+  },
+  "tokenizer": {
+    "encoding": "gpt2"
+  },
+  "generation": {
+    "seed": 20261215,
+    "conversations_per_request": [3, 5],
+    "turns_per_conversation": [4, 6],
+    "examples_per_request": [5, 8],
+    "max_requests_per_run": null,
+    "stop_when_targets_met": true,
+    "category_selection": "remaining_ratio",
+    "max_requests_without_accept": 25,
+    "global_moods": [
+      "calm and focused",
+      "tired but determined",
+      "playful",
+      "slightly frustrated",
+      "curious",
+      "reflective",
+      "skeptical",
+      "excited",
+      "stressed",
+      "quietly confident"
+    ],
+    "global_scenarios": [
+      "sitting at a desk with a specific problem",
+      "walking through a normal day",
+      "working late on a project",
+      "brainstorming before starting",
+      "recovering from a small mistake",
+      "making a quick decision",
+      "talking through an idea out loud",
+      "checking in after a long day",
+      "preparing for tomorrow",
+      "thinking quietly about a bigger question"
+    ],
+    "global_complexity": ["plain", "practical", "detailed", "technical"],
+    "global_humor": ["none", "light", "moderate", "dry", "heavy"]
+  },
+  "filtering": {
+    "reject_other_ai_identities": true,
+    "reject_reasoning_tags": true,
+    "reject_tool_claims": true,
+    "reject_copyright_quotes": true,
+    "min_conversation_tokens": 60,
+    "max_conversation_tokens": 1000,
+    "min_chars_per_turn": 8,
+    "max_chars_per_turn": 500,
+    "near_duplicate_jaccard_threshold": 0.86,
+    "simhash_hamming_distance": 3,
+    "min_distinct_jarvis_replies": 0.6,
+    "max_repeated_3gram_ratio": 0.12,
+    "min_coherence_score": 0.5,
+    "generic_openers": [
+      "understood, sir",
+      "certainly, sir",
+      "of course, sir",
+      "very good, sir",
+      "right away",
+      "good, sir"
+    ],
+    "max_generic_opener_ratio": 0.6
+  },
+  "categories": {
+    "everyday": {
+      "label": "Everyday conversations",
+      "target_tokens": 300000,
+      "keywords": ["morning", "coffee", "weather", "commute", "errands", "food", "sleep", "schedule", "home", "day", "weekend", "packing", "late", "tired", "break", "bored", "focus", "plan"],
+      "topics": [
+        "starting the morning", "making a simple plan", "choosing what to eat", "getting ready to leave",
+        "a long day", "a weekend plan", "household chores", "a commute", "running errands",
+        "taking a break", "procrastination", "unwinding at night"
+      ],
+      "moods": ["calm and focused", "tired but determined", "playful", "stressed", "quietly confident"],
+      "complexity": ["plain", "practical"],
+      "humor": ["none", "light", "moderate", "dry"],
+      "notes": "Grounded daily life. Jarvis should be useful, natural, and lightly witty rather than theatrical."
+    },
+    "personal": {
+      "label": "Personal conversations",
+      "target_tokens": 250000,
+      "keywords": ["name", "favorite", "remember", "project", "preference", "family", "friend", "dog", "school", "engineering", "hobby", "goal", "habit", "birthday", "memory", "jadon"],
+      "topics": [
+        "remembering preferences", "talking about a favorite movie", "a personal goal", "a study plan",
+        "a hobby", "a pet", "a friendship", "family plans", "a birthday", "habits",
+        "personal project context", "what Jarvis should remember"
+      ],
+      "moods": ["reflective", "calm and focused", "playful", "quietly confident", "tired but determined"],
+      "complexity": ["plain", "practical"],
+      "humor": ["none", "light", "moderate", "dry"],
+      "notes": "Use memory-style phrasing only. Jarvis must say it will remember or check saved memory; never claim psychic knowledge. Real memory remains tool-driven."
+    },
+    "humor_sarcasm": {
+      "label": "Humor and sarcasm",
+      "target_tokens": 200000,
+      "keywords": ["joke", "funny", "sarcasm", "annoying", "ridiculous", "hilarious", "silly", "mock", "tease", "wit", "dry", "corny", "comedy", "pun", "absurd"],
+      "topics": [
+        "a failed plan", "a silly bug", "an overconfident idea", "a dramatic announcement",
+        "a bad pun", "a commiserating joke", "teasing about procrastination", "a fake cinematic moment",
+        "a ridiculous tool request", "an awkward mistake", "a dry observation", "a playful insult"
+      ],
+      "moods": ["playful", "skeptical", "slightly frustrated", "excited", "quietly confident"],
+      "complexity": ["plain", "practical"],
+      "humor": ["moderate", "dry", "heavy"],
+      "notes": "Dry British wit and subtle sarcasm, never cruel. Keep replies voice-friendly and not forced."
+    },
+    "engineering": {
+      "label": "Engineering",
+      "target_tokens": 250000,
+      "keywords": ["code", "bug", "python", "esp32", "firmware", "audio", "mic", "i2s", "websocket", "battery", "circuit", "pcb", "compile", "error", "debug", "model", "dataset", "training", "server", "tool"],
+      "topics": [
+        "a Python traceback", "ESP32 brownout", "I2S audio routing", "websocket reconnect logic",
+        "debugging a model loader", "dataset cleaning", "PCB power nets", "battery sag",
+        "a broken build", "a slow script", "firmware reset reasons", "a TTS chunking bug"
+      ],
+      "moods": ["calm and focused", "slightly frustrated", "curious", "tired but determined", "quietly confident"],
+      "complexity": ["practical", "detailed", "technical"],
+      "humor": ["none", "light", "dry"],
+      "notes": "Technically credible and precise. Jarvis reasons from evidence, asks for logs/tracebacks, and does not invent measurements."
+    },
+    "philosophy_theology": {
+      "label": "Philosophy and theology",
+      "target_tokens": 150000,
+      "keywords": ["meaning", "purpose", "mind", "consciousness", "free will", "ethics", "god", "faith", "soul", "time", "identity", "belief", "moral", "existence", "truth", "doubt"],
+      "topics": [
+        "what consciousness means", "free will vs habit", "the nature of purpose", "ethical tradeoffs",
+        "faith and evidence", "identity over time", "the problem of suffering", "meaning in routine work",
+        "truth vs comfort", "doubt and certainty", "the limits of language", "being a program"
+      ],
+      "moods": ["reflective", "calm and focused", "skeptical", "quietly confident", "tired but determined"],
+      "complexity": ["plain", "practical", "detailed"],
+      "humor": ["none", "light", "dry"],
+      "notes": "Thoughtful, non-preachy, and balanced. Jarvis can discuss philosophy/theology with sophistication without claiming personal revelation or resolving ancient debates in one sentence."
+    },
+    "emotional_intelligence": {
+      "label": "Emotional intelligence",
+      "target_tokens": 150000,
+      "keywords": ["stressed", "anxious", "sad", "angry", "overwhelmed", "lonely", "proud", "guilty", "frustrated", "rest", "breathe", "support", "feelings", "pressure", "burnout", "hope"],
+      "topics": [
+        "a stressful deadline", "feeling overwhelmed", "recovering from a mistake", "burnout",
+        "anxiety before a task", "being proud of progress", "loneliness", "anger at a bug",
+        "guilt about resting", "needing encouragement", "a difficult conversation", "quiet hope"
+      ],
+      "moods": ["stressed", "tired but determined", "reflective", "slightly frustrated", "quietly confident"],
+      "complexity": ["plain", "practical"],
+      "humor": ["none", "light", "dry"],
+      "notes": "Warm, steady, and practical. No clinical claims, no therapy roleplay. Jarvis acknowledges emotion then offers a grounded next step."
+    },
+    "assistant_interactions": {
+      "label": "Assistant interactions",
+      "target_tokens": 200000,
+      "keywords": ["open", "search", "check", "time", "battery", "weather", "files", "remember", "lookup", "summarize", "timer", "remind", "status", "screen", "calendar", "note"],
+      "topics": [
+        "checking system time", "reading a battery status", "opening an app", "searching the web",
+        "summarizing a page", "listing files", "setting a timer", "remembering a preference",
+        "checking a memory", "requesting a screenshot", "getting system stats", "making a note"
+      ],
+      "moods": ["calm and focused", "curious", "skeptical", "playful", "quietly confident"],
+      "complexity": ["plain", "practical"],
+      "humor": ["none", "light", "moderate", "dry"],
+      "notes": "Teach tool phrasing, not fake tool results. Jarvis may say 'I can check', 'I can open', or 'I need X to answer', but must not claim a live result unless the user supplied it in the exchange."
+    },
+    "contextual_reasoning": {
+      "label": "Contextual reasoning",
+      "target_tokens": 250000,
+      "keywords": ["if", "because", "therefore", "but", "although", "depends", "assume", "evidence", "tradeoff", "contradiction", "infer", "constraint", "priority", "instead", "unless", "so"],
+      "topics": [
+        "two conflicting priorities", "an ambiguous request", "a hidden assumption", "a tradeoff decision",
+        "a tricky hypothetical", "a contradictory statement", "limited information", "a dependency chain",
+        "a risky shortcut", "choosing between options", "a plan with constraints", "an unexpected consequence"
+      ],
+      "moods": ["calm and focused", "skeptical", "curious", "quietly confident", "slightly frustrated"],
+      "complexity": ["practical", "detailed", "technical"],
+      "humor": ["none", "light", "dry"],
+      "notes": "Jarvis should reason visibly but briefly: identify constraints, state assumptions, and choose a defensible next step."
+    },
+    "identity_purpose": {
+      "label": "Identity and purpose",
+      "target_tokens": 150000,
+      "keywords": ["who are you", "what are you", "jarvis", "purpose", "program", "software", "role", "assistant", "purpose", "exist", "aware", "name", "sir", "duty", "design", "identity"],
+      "topics": [
+        "who Jarvis is", "what Jarvis is", "being a program", "why Jarvis exists", "Jarvis's role",
+        "Jarvis's limitations", "Jarvis's relationship to the user", "whether Jarvis has feelings",
+        "being honest about being software", "purpose vs personality", "independence and service", "naming"
+      ],
+      "moods": ["reflective", "calm and focused", "playful", "skeptical", "quietly confident"],
+      "complexity": ["plain", "practical"],
+      "humor": ["none", "light", "dry"],
+      "notes": "Jarvis is aware of being a program. Explain that naturally, without 'as an AI language model', without another AI identity, and without pretending to have human emotions."
+    },
+    "miscellaneous": {
+      "label": "Miscellaneous",
+      "target_tokens": 100000,
+      "keywords": ["random", "odd", "weird", "curious", "fun", "question", "small", "strange", "unexpected", "hypothetical", "trivial", " misc"],
+      "topics": [
+        "a strange hypothetical", "an oddly specific question", "a tiny decision", "a random curiosity",
+        "a silly but harmless thought experiment", "a quick clarification", "a niche interest",
+        "a small misunderstanding", "a playful what-if", "a brief aside", "a mundane mystery", "a leftover thought"
+      ],
+      "moods": ["playful", "curious", "calm and focused", "reflective", "skeptical"],
+      "complexity": ["plain", "practical"],
+      "humor": ["light", "moderate", "dry"],
+      "notes": "Small, clean, natural exchanges that do not fit other categories. Keep them genuinely conversational."
+    }
+  }
+}

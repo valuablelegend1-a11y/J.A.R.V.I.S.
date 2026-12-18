@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Environments / IDE
+.venv/
+venv/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local secrets / personal data
+config/contacts.json
+contacts.json
+face_cache.json
+faces/
+data/memory/memories.json
+data/memory/sequences.json
+data/glasses/emotion_baseline.json
+data/glasses/emotion_history.json
+data/browser_state.json
+data/screenshots/
+data/ui/output_line.txt
+memory.json
+
+# Large/local model artifacts (use releases or local storage)
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.pkl
+yolo*.pt
+
+# Local knowledge DB / generated runtime data
+data/knowledge/knowledge.db
+nanoGPT/out-*/
+nanoGPT/data/jarvis/train.bin
+nanoGPT/data/jarvis/val.bin
+nanoGPT/data/jarvis/train_labels.bin
+nanoGPT/data/jarvis/val_labels.bin
+
+# Synthetic pipeline runtime state (regeneratable)
+synthetic_dataset/state/
+synthetic_dataset/output/
+synthetic_dataset/logs/
+synthetic_dataset/seed/seed_conversations.jsonl
+synthetic_dataset/seed/seed_stats.json
+
+# Temp/audio
+*.mp3
+*.wav
+*.tmp
